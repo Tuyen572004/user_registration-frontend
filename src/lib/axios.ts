@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Mock API base URL - in production, this would be your actual API
-const API_BASE_URL = 'https://api.example.com';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
 
 // Create axios instance
 export const api = axios.create({
@@ -105,7 +105,7 @@ api.interceptors.response.use(
         refreshToken,
       });
 
-      const { accessToken: newAccessToken, refreshToken: newRefreshToken } = response.data;
+      const { accessToken: newAccessToken, refreshToken: newRefreshToken, user } = response.data;
 
       setAccessToken(newAccessToken);
       setRefreshToken(newRefreshToken);

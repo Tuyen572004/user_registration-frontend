@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
-import { mockGetProfile } from '@/services/mockApi';
+import { getProfile } from '@/services/api';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, LogOut, Shield, User, Mail, Calendar } from 'lucide-react';
+import { Loader2, LogOut, User, Mail } from 'lucide-react';
 
 const Dashboard = () => {
   const { user, logout, isLoading: authLoading } = useAuth();
@@ -12,7 +12,7 @@ const Dashboard = () => {
   // Fetch user profile using React Query
   const { data: profile, isLoading: profileLoading } = useQuery({
     queryKey: ['profile'],
-    queryFn: mockGetProfile,
+    queryFn: getProfile,
     enabled: !!user,
   });
 
@@ -33,7 +33,7 @@ const Dashboard = () => {
       <header className="border-b bg-background">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <div className="flex items-center gap-2">
-            <Shield className="h-6 w-6 text-primary" />
+            <User className="h-6 w-6 text-primary" />
             <h1 className="text-xl font-bold">JWT Auth Demo</h1>
           </div>
           <Button variant="outline" onClick={handleLogout}>
@@ -80,34 +80,6 @@ const Dashboard = () => {
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">Name</p>
                   <p className="font-medium">{profile?.name}</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-                  <Shield className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-muted-foreground">Role</p>
-                  <Badge variant="secondary">{profile?.role}</Badge>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-                  <Calendar className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-muted-foreground">Member Since</p>
-                  <p className="font-medium">
-                    {profile?.createdAt
-                      ? new Date(profile.createdAt).toLocaleDateString('en-US', {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric',
-                        })
-                      : 'N/A'}
-                  </p>
                 </div>
               </div>
             </CardContent>

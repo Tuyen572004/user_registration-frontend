@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,7 +18,7 @@ const loginSchema = z.object({
 type LoginFormData = z.infer<typeof loginSchema>;
 
 const Login = () => {
-  const { login, isAuthenticated, isLoading } = useAuth();
+  const { login, isAuthenticated, isLoading, user } = useAuth();
   const navigate = useNavigate();
 
   const {
@@ -35,10 +35,12 @@ const Login = () => {
 
   // Redirect if already authenticated
   useEffect(() => {
-    if (isAuthenticated) {
-      navigate('/dashboard');
+    console.log('Login useEffect:', { isAuthenticated, user: user?.name, userId: user?.id });
+    if (isAuthenticated && user) {
+      console.log('Navigating to dashboard...');
+      navigate('/dashboard', { replace: true });
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, user, navigate]);
 
   const onSubmit = async (data: LoginFormData) => {
     try {
@@ -46,6 +48,7 @@ const Login = () => {
         email: data.email,
         password: data.password,
       });
+      // Navigation will be handled by useEffect when isAuthenticated becomes true
     } catch (error) {
       // Error handling is done in AuthContext
     }
@@ -131,6 +134,15 @@ const Login = () => {
             <p className="text-sm font-medium text-foreground">Demo Credentials:</p>
             <p className="mt-1 text-sm text-muted-foreground">Email: demo@example.com</p>
             <p className="text-sm text-muted-foreground">Password: password123</p>
+          </div>
+
+          <div className="mt-6 text-center">
+            <p className="text-sm text-muted-foreground">
+              Don't have an account?{' '}
+              <Link to="/register" className="font-medium text-primary hover:underline">
+                Sign up
+              </Link>
+            </p>
           </div>
         </CardContent>
       </Card>
